@@ -4,12 +4,14 @@ import { useState, type ReactNode } from 'react';
 
 interface EditorSectionProps {
   title: string;
+  icon?: ReactNode;
   defaultOpen?: boolean;
   children: ReactNode;
 }
 
 export const EditorSection = ({
   title,
+  icon,
   defaultOpen = true,
   children,
 }: EditorSectionProps) => {
@@ -27,17 +29,16 @@ export const EditorSection = ({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full flex items-center gap-3 px-5 py-4 text-left"
+        className="w-full flex items-center gap-2.5 px-5 py-4 text-left"
       >
+        {icon && (
+          <span className="flex-shrink-0" style={{ color: 'var(--qc-accent)' }}>
+            {icon}
+          </span>
+        )}
         <span
-          className="w-1 h-4 rounded-full transition-colors flex-shrink-0"
-          style={{
-            backgroundColor: isOpen ? 'var(--qc-accent)' : 'var(--qc-border-strong)',
-          }}
-        />
-        <span
-          className="flex-1 text-[13px] font-semibold uppercase text-[color:var(--qc-text-primary)]"
-          style={{ letterSpacing: '0.06em' }}
+          className="flex-1 text-[12px] font-bold uppercase text-[color:var(--qc-text-primary)]"
+          style={{ letterSpacing: '0.07em' }}
         >
           {title}
         </span>
@@ -86,7 +87,7 @@ export const Field = ({ label, error, children }: FieldProps) => (
 
 export const inputClass =
   'w-full rounded-lg px-3.5 py-2.5 text-[14px] outline-none transition-all ' +
-  'bg-[color:var(--qc-bg)] border border-[color:var(--qc-border-strong)] ' +
+  'bg-[color:var(--qc-editor-bg)] border border-[color:var(--qc-border-strong)] ' +
   'text-[color:var(--qc-text-primary)] placeholder:text-[color:var(--qc-text-muted)] ' +
   'focus:ring-2 focus:ring-[color:var(--qc-accent)]/30 focus:border-[color:var(--qc-accent)] ' +
   'disabled:opacity-50 disabled:cursor-not-allowed';

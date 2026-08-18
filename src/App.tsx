@@ -30,7 +30,7 @@ function App() {
         onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
       />
       <div className="flex-1 flex overflow-hidden">
-        {/* Left pane: editor form, 40% */}
+        {/* Left pane: editor form, 30% */}
         <div className="w-full md:w-2/5 border-r border-gray-200 dark:border-gray-800 overflow-hidden">
           <EditorPanel />
         </div>

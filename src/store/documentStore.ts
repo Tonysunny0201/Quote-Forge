@@ -43,6 +43,8 @@ interface DocumentState {
     value: ModularDocument[K]
   ) => void;
 
+  setTemplate: (templateId: ModularDocument['branding']['templateId']) => void;
+
   // Generic block update — merges `data` for the block matching `blockId`.
   updateBlockData: <T extends DocumentBlock>(
     blockId: string,
@@ -83,6 +85,15 @@ export const useDocumentStore = create<DocumentState>()(
           document: {
             ...state.document,
             [field]: value,
+            updatedAt: new Date().toISOString(),
+          },
+        })),
+
+      setTemplate: (templateId) =>
+        set((state) => ({
+          document: {
+            ...state.document,
+            branding: { ...state.document.branding, templateId },
             updatedAt: new Date().toISOString(),
           },
         })),

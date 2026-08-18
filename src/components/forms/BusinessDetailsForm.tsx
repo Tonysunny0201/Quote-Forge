@@ -43,7 +43,25 @@ export const BusinessDetailsForm = () => {
   if (!block) return null;
 
   return (
-    <EditorSection title="Business details">
+    <EditorSection
+      title="Business details"
+      icon={
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 21h18M5 21V7l8-4v18M13 21V11l6 3v7M9 9v.01M9 12v.01M9 15v.01" />
+        </svg>
+      }
+    >
+      <div className="mb-4">
+        <label className="w-16 h-16 rounded-lg border-2 border-dashed flex items-center justify-center cursor-pointer transition-colors border-[color:var(--qc-border-strong)] hover:border-[color:var(--qc-accent)] bg-[color:var(--qc-bg)]">
+          <svg className="w-5 h-5 text-[color:var(--qc-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M4 8h.01M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" />
+          </svg>
+          <input type="file" accept="image/*" className="hidden" />
+        </label>
+        <span className="block text-[12px] mt-1.5 text-[color:var(--qc-text-secondary)]">
+          Upload logo
+        </span>
+      </div>
       <Field label="Business name" error={errors.name?.message}>
         <input className={inputClass} {...register('name')} />
       </Field>

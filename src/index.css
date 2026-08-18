@@ -4,8 +4,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --qc-bg: #F7F7F5;
-  --qc-surface: #FFFFFF;
+  /* --qc-bg: #F7F7F5; */
+  --qc-bg: #dce2f3;
+  --qc-editor-bg: #f1f4ff;
+  --qc-surface: #f9f9ff;
+  --qc-header-bg: #f9f9ff;
   --qc-border: #E7E5E0;
   --qc-border-strong: #D7D4CC;
   --qc-text-primary: #201F1C;
@@ -18,13 +21,15 @@
 }
 
 .dark {
-  --qc-bg: #14181A;
-  --qc-surface: #1B2023;
+  --qc-bg: #111827;
+  --qc-editor-bg: #111827;
+  --qc-surface: #1f2937;
+  --qc-header-bg: #111827;
   --qc-border: #2A3033;
   --qc-border-strong: #38403F;
   --qc-text-primary: #EDEDEA;
   --qc-text-secondary: #A3A39C;
-  --qc-text-muted: #6E6E68;
+  --qc-text-muted: #9CA3AF;
   --qc-accent: #2DD4BF;
   --qc-accent-hover: #5EEAD4;
   --qc-accent-tint: #123834;
@@ -42,4 +47,14 @@ body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+
+/* index.css */
+::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scrollbar-width: none;
 }
