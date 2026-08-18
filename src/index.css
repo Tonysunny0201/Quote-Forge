@@ -1,0 +1,45 @@
+/* src/index.css */
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --qc-bg: #F7F7F5;
+  --qc-surface: #FFFFFF;
+  --qc-border: #E7E5E0;
+  --qc-border-strong: #D7D4CC;
+  --qc-text-primary: #201F1C;
+  --qc-text-secondary: #6B6963;
+  --qc-text-muted: #9C9A93;
+  --qc-accent: #0F766E;
+  --qc-accent-hover: #0B5C56;
+  --qc-accent-tint: #ECFAF7;
+  --qc-accent-text: #0B5C56;
+}
+
+.dark {
+  --qc-bg: #14181A;
+  --qc-surface: #1B2023;
+  --qc-border: #2A3033;
+  --qc-border-strong: #38403F;
+  --qc-text-primary: #EDEDEA;
+  --qc-text-secondary: #A3A39C;
+  --qc-text-muted: #6E6E68;
+  --qc-accent: #2DD4BF;
+  --qc-accent-hover: #5EEAD4;
+  --qc-accent-tint: #123834;
+  --qc-accent-text: #5EEAD4;
+}
+
+* {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--qc-bg);
+  color: var(--qc-text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
